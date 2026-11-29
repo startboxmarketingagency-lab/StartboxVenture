@@ -294,61 +294,31 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .margin-note{font-family:"Gochi Hand","Comic Sans MS",cursive!important;font-style:normal!important;font-size:clamp(19px,1.6vw,25px)!important}
 
 /* boot: diagnosis radar */
-#boot{position:fixed;inset:0;z-index:200;background:#0b0b0e;display:grid;place-items:center;transition:opacity .6s .1s, visibility 0s .7s}
-#boot.done{opacity:0;visibility:hidden}
-#boot .radar{position:relative;width:min(300px,62vw);aspect-ratio:1/1;border-radius:50%;border:1px solid rgba(255,255,255,.35);box-shadow:0 0 0 70px rgba(255,255,255,.025),0 0 0 140px rgba(255,255,255,.018)}
-#boot .radar:before{content:"";position:absolute;inset:22%;border-radius:50%;border:1px solid rgba(255,255,255,.22)}
-#boot .sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,222,0,.0) 0deg,rgba(255,222,0,.0) 290deg,rgba(255,222,0,.45) 360deg);animation:sweep 1.4s linear infinite}
-@keyframes sweep{to{transform:rotate(360deg)}}
-#boot .blip{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 12px var(--amber);opacity:0;animation:blip 1.4s ease-out infinite}
-@keyframes blip{0%,60%{opacity:0;transform:scale(.4)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.6)}}
-#boot .cross{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;color:rgba(255,255,255,.6)}
-#boot .tl,#boot .br,#boot .bl{position:absolute;color:var(--mute)}
-#boot .tl{left:clamp(18px,4vw,64px);top:26px;display:flex;gap:10px;align-items:center}
-#boot .tl:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cream)}
-#boot .bl{left:clamp(18px,4vw,64px);bottom:28px;line-height:1.9}
-#boot .bl span{display:block;opacity:.25;transition:opacity .2s}
-#boot .bl span.on{opacity:1;color:var(--cream)}
-#boot .bl span.on:after{content:"  ✓";color:var(--amber)}
-#boot .br{right:clamp(18px,4vw,64px);bottom:22px;text-align:right}
-#boot .pct{display:block;font-family:var(--display);font-weight:300;font-size:clamp(56px,7vw,96px);color:var(--cream);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
-
-/* hero line reveal + HUD */
-.hero h1 .l{clip-path:inset(-.05em -60vw -.12em -4vw)}
-.revealed .hero h1 .l{clip-path:none}
-.hero h1 .l > .in{display:inline-block;transform:translateY(105%);transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
-.ready .hero h1 .l > .in{transform:none}
-.ready .hero h1 .l:nth-child(2) > .in{transition-delay:.08s}
-.ready .hero h1 .l:nth-child(3) > .in{transition-delay:.16s}
-.hud{position:absolute;inset:-6% -4%;pointer-events:none;color:rgba(255,255,255,.55)}
-.hud i{position:absolute;width:18px;height:18px;border-color:rgba(255,255,255,.45);border-style:solid;border-width:0}
-.hud i:nth-child(1){left:0;top:0;border-left-width:1px;border-top-width:1px}
-.hud i:nth-child(2){right:0;top:0;border-right-width:1px;border-top-width:1px}
-.hud i:nth-child(3){left:0;bottom:0;border-left-width:1px;border-bottom-width:1px}
-.hud i:nth-child(4){right:0;bottom:0;border-right-width:1px;border-bottom-width:1px}
-.hud .r1{position:absolute;left:0;bottom:-30px;font-size:11px}
-.hud .r2{position:absolute;right:0;bottom:-30px;font-size:11px;color:var(--amber)}
-.hud .r2 b{animation:blinkk 1s steps(2) infinite;font-weight:500}
-@keyframes blinkk{50%{opacity:.2}}
-#dots{position:absolute;inset:-20%;width:140%;height:140%;pointer-events:none;z-index:1}
-.char.emerge > svg{opacity:0;transform:scale(.9);transition:opacity 1s .2s, transform 1.2s cubic-bezier(.16,1,.3,1) .2s}
-.ready .char.emerge > svg{opacity:1;transform:none}
-
-/* journey glitch */
-.jbig.glitch .disp{animation:glitch .5s steps(2) 1}
-@keyframes glitch{0%{text-shadow:6px 0 rgba(255,222,0,.6),-6px 0 rgba(94,94,94,.7);transform:translateX(-6px) skewX(-8deg)}25%{text-shadow:-10px 0 rgba(255,222,0,.6),10px 0 rgba(214,214,214,.7);transform:translateX(8px)}50%{text-shadow:3px 0 rgba(255,222,0,.5),-3px 0 rgba(94,94,94,.5);transform:none}100%{text-shadow:none;transform:none}}
-.scan{position:absolute;left:0;right:0;height:22vh;top:-25vh;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.07) 50%,rgba(255,255,255,0));pointer-events:none;z-index:5}
-.scan.go{animation:scan .8s cubic-bezier(.6,0,.2,1) 1}
-@keyframes scan{to{top:105vh}}
-
-/* focus-in for bento tiles and team photos */
-.focus{will-change:filter,transform}
-
-@media (max-width:980px){ .scribble{display:none} .hud .r1,.hud .r2{display:none} }
+#boot{position:fixed;inset:0;z-index:200;background:#000;overflow:hidden;transition:opacity .7s .15s, visibility 0s .9s}
+#boot.done{opacity:0;visibility:hidden;pointer-events:none}
+#boot .frs{position:absolute;inset:0}
+#boot .fr{position:absolute;white-space:nowrap;line-height:1;transform:rotate(var(--r)) scale(.6);opacity:0;animation:frIn .35s cubic-bezier(.2,1.4,.4,1) forwards, frJit 2.4s steps(2) infinite;animation-delay:var(--d), calc(var(--d) + .4s);transition:all .9s cubic-bezier(.7,0,.2,1)}
+@keyframes frIn{to{opacity:.92;transform:rotate(var(--r)) scale(1)}}
+@keyframes frJit{0%,100%{translate:0 0}50%{translate:2px -1px}}
+#boot.fixing .fr{left:50%!important;top:62%!important;opacity:0!important;transform:translate(-50%,-50%) rotate(0) scale(.4)!important;filter:blur(6px)}
+#boot .core{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;pointer-events:none}
+#boot .big{font-family:var(--display);font-weight:900;font-size:min(46vh,48vw);line-height:.78;letter-spacing:-.07em;color:#fff;font-variant-numeric:tabular-nums;transition:color .4s, transform .6s cubic-bezier(.2,1.3,.4,1);text-shadow:0 0 80px rgba(0,0,0,.9)}
+#boot.fixed .big{color:var(--amber);transform:scale(1.04)}
+#boot .cap{color:var(--mute);margin:0 0 18px}
+#boot .why{margin:22px 0 0;font:600 clamp(18px,2vw,26px)/1.3 var(--body);color:#fff;opacity:0;transform:translateY(8px);transition:all .5s}
+#boot.ask .why,#boot.fixing .why{opacity:1;transform:none}
+#boot.fixing .why{opacity:0}
+#boot .fix{position:absolute;left:50%;top:calc(50% + min(23vh,24vw) + 70px);transform:translate(-50%,8px);white-space:nowrap;color:#fff;opacity:0;transition:all .6s .5s;letter-spacing:.14em}
+#boot.fixed .fix{opacity:1;transform:translate(-50%,0)}
+#boot .tl,#boot .br{position:absolute;color:var(--mute)}
+#boot .gbtn:not(.main){background:#000}
+#boot .tl{left:clamp(18px,4vw,64px);top:26px}
+#boot .br{right:clamp(18px,4vw,64px);bottom:22px;font-size:10px}
+@media (max-width:640px){#boot #gate{flex-direction:column;align-items:stretch;width:min(320px,86vw)}#boot .gbtn{justify-content:center;white-space:nowrap}#boot .gbtn small{display:none}#boot .fr{font-size:18px!important;opacity:.75}#boot .why{font-size:16px;padding:0 20px}#boot .fix{font-size:9px;letter-spacing:.06em}}
 @media (prefers-reduced-motion:reduce){ #boot{display:none} .hero h1 .l > .in{transform:none} .char.emerge > svg{opacity:1;transform:none} }
 
 /* ===== sound: gate, toggle, Penny captions ===== */
-#gate{position:absolute;left:50%;bottom:clamp(90px,14vh,150px);transform:translateX(-50%);display:flex;gap:12px;flex-wrap:wrap;justify-content:center;opacity:0;pointer-events:none;transition:opacity .5s}
+#gate{position:absolute;left:50%;bottom:clamp(40px,8vh,90px);transform:translateX(-50%);display:flex;gap:12px;flex-wrap:wrap;justify-content:center;opacity:0;pointer-events:none;transition:opacity .5s}
 #boot.ask #gate{opacity:1;pointer-events:auto}
 #boot.ask .sweep{animation-duration:3s}
 .gbtn{min-height:52px;padding:0 22px;border-radius:999px;cursor:pointer;font:500 14px var(--body);display:inline-flex;align-items:center;gap:10px;border:1px dashed rgba(255,255,255,.5);background:transparent;color:var(--cream)}
@@ -445,11 +415,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </head>
 <body>
 <div id="boot">
-  <div class="tl mono">Diagnosing your marketing</div>
-  <div class="radar"><div class="sweep"></div><span class="blip" style="left:68%;top:24%"></span><span class="blip" style="left:22%;top:62%;animation-delay:.5s"></span><span class="blip" style="left:58%;top:74%;animation-delay:.9s"></span><svg class="cross" viewBox="0 0 14 14"><path d="M7 0v14M0 7h14" stroke="currentColor" stroke-width="1"/></svg></div>
-  <div class="bl mono"><span>Look</span><span>Tone</span><span>Offer</span><span>Place</span></div>
-  <div class="br mono">Signal<span class="pct" id="pct">000%</span></div>
-  <div id="gate"><button class="gbtn main" type="button" id="withSound">Enter with sound <small>Penny talks you through it</small></button><button class="gbtn" type="button" id="noSound">Enter quietly</button></div>
+  <div class="frs" aria-hidden="true"><span class="fr" style="font-family:Georgia,serif;font-style:italic;color:#ff6fae;font-size:44px;left:8%;top:14%;--r:-8deg;--d:0.00s">Chai Theory</span><span class="fr" style="font-family:Impact,Haettenschweiler,sans-serif;color:#ff8a00;font-size:38px;left:66%;top:10%;--r:6deg;--d:0.11s">CHAI THEORY!!!</span><span class="fr" style="font-family:'Gochi Hand',cursive;color:#3ddc97;font-size:46px;left:74%;top:62%;--r:-4deg;--d:0.22s">chai.theory</span><span class="fr" style="font-family:Arial Black,sans-serif;color:#ff2d2d;font-size:30px;background:#fff200;padding:2px 10px;left:12%;top:70%;--r:9deg;--d:0.33s">₹99 SALE</span><span class="fr" style="font-family:Didot,'Times New Roman',serif;color:#e8d5b0;font-size:40px;left:82%;top:34%;--r:0deg;--d:0.44s">₹150</span><span class="fr" style="font-family:'Palatino Linotype',serif;color:#c9a227;font-size:30px;letter-spacing:.2em;text-transform:uppercase;left:4%;top:42%;--r:-3deg;--d:0.55s">Premium blend</span><span class="fr" style="font-family:'Comic Sans MS',cursive;color:#9ad1ff;font-size:30px;left:58%;top:82%;--r:4deg;--d:0.66s">Cheapest in town</span><span class="fr" style="font-family:Impact,sans-serif;color:#fff;background:#e5007e;padding:0 10px;font-size:34px;left:30%;top:8%;--r:-12deg;--d:0.77s">NEW!!!</span><span class="fr" style="font-family:'Courier New',monospace;color:#bbbbbb;font-size:24px;left:38%;top:86%;--r:2deg;--d:0.88s">Since 1998</span><span class="fr" style="font-family:Arial Black,sans-serif;color:#00e5ff;font-size:34px;left:86%;top:82%;--r:-10deg;--d:0.99s">50% OFF</span><span class="fr" style="font-family:'Brush Script MT',cursive;color:#d4af37;font-size:52px;left:20%;top:28%;--r:-6deg;--d:1.10s">Luxury</span><span class="fr" style="font-family:Verdana,sans-serif;color:#ffb3d1;font-size:22px;left:64%;top:24%;--r:7deg;--d:1.21s">best chai ☕☕</span></div>
+  <div class="core">
+    <p class="cap mono" id="bcap">Sales you got this month</p>
+    <div class="big" id="bnum" aria-live="polite">10</div>
+    <p class="why" id="bwhy">Your brand is saying twelve different things.</p>
+    <p class="fix mono" id="bfix" aria-hidden="true">Chai Theory · Slow-brewed since 1998 · ₹150</p>
+  </div>
+  <div class="tl mono">StartBox Ventures</div>
+  <div class="br mono">Demo business · not a client</div>
+  <div id="gate"><button class="gbtn main" type="button" id="withSound">Find the other 50 <small>with sound · Penny talks you through it</small></button><button class="gbtn" type="button" id="noSound">Enter quietly</button></div>
 </div>
 <div id="say" aria-live="polite"><div class="mini" data-char="penny" aria-hidden="true"></div><div class="txt"><b>Penny</b><span id="sayt"></span></div></div>
 <div id="ctag" class="mono" aria-hidden="true">Penny is watching</div>
@@ -887,14 +862,8 @@ try { seen = sessionStorage.getItem('sbBoot') === '1'; } catch(e){}
 function ready(){ root.classList.add('ready'); setTimeout(function(){ root.classList.add('revealed'); n10.classList.add('marked'); }, 1300); }
 if (reduce || seen){ boot.classList.add('done'); ready(); }
 else {
-  var pct = document.getElementById('pct'), labs = boot.querySelectorAll('.bl span'), bs = performance.now(), D = 2100;
-  (function run(n){
-    var k = Math.min(1,(n-bs)/D), e = k<.5 ? 2*k*k : 1-Math.pow(-2*k+2,2)/2;
-    pct.textContent = String(Math.round(e*100)).padStart(3,'0') + '%';
-    labs.forEach(function(l,i){ l.classList.toggle('on', e > (i+1)/5); });
-    if (k < 1) requestAnimationFrame(run);
-    else { boot.classList.add('ask'); var wb=document.getElementById('withSound'); wb.focus({preventScroll:true}); }
-  })(bs);
+  // the 10 sits among a dozen mismatched versions of one business, then asks
+  setTimeout(function(){ boot.classList.add('ask'); var wb=document.getElementById('withSound'); wb.focus({preventScroll:true}); }, 1900);
 }
 
 /* hero: Penny assembles from a dot matrix (halftone) */
@@ -996,9 +965,15 @@ function setSound(on){
 sndBtn.addEventListener('click', function(){ setSound(!soundOn); });
 
 function enter(withSound){
-  boot.classList.remove('ask'); boot.classList.add('done');
-  try{ sessionStorage.setItem('sbBoot','1'); }catch(e){}
+  boot.classList.remove('ask'); boot.classList.add('fixing');
   if (withSound) setSound(true);
+  var bn=document.getElementById('bnum'), t0=performance.now();
+  (function up(n){ var k=Math.min(1,(n-t0)/900), e=1-Math.pow(1-k,3); bn.textContent=Math.round(10+50*e); if(k<1) requestAnimationFrame(up); else { boot.classList.add('fixed'); } })(t0);
+  setTimeout(function(){ finishEnter(withSound); }, 2100);
+}
+function finishEnter(withSound){
+  boot.classList.add('done');
+  try{ sessionStorage.setItem('sbBoot','1'); }catch(e){}
   ready();
   setTimeout(function(){ speak('hero'); speak('hero2'); }, 1500);
 }
