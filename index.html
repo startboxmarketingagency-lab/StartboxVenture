@@ -970,13 +970,22 @@ function cue(kind){
     o.connect(og); og.connect(g); o.start(t+i*.09); o.stop(t+i*.09+1); });
 }
 var sndBtn = document.getElementById('snd');
+var voiceEl = null, SIL = 'data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAABgAAAykAWlpaWlpaWlpaWlpaWlpaWnt7e3t7e3t7e3t7e3t7e3t7nJycnJycnJycnJycnJycnL29vb29vb29vb29vb29vb293t7e3t7e3t7e3t7e3t7e3t7/////////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQCowAAAAAAAAMpso+sIAAAAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsRbAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=';
+window.__sbVoice = function(){ return [voiceEl && voiceEl.src.split('/').pop().slice(0,24), voiceEl && voiceEl.paused, AC && AC.state]; };
+function unlockVoice(){
+  if (voiceEl) return;
+  voiceEl = new Audio(); voiceEl.preload = 'auto'; voiceEl.setAttribute('playsinline','');
+  try { var vs = AC.createMediaElementSource(voiceEl); vs.connect(voiceGain); } catch(e){}
+  voiceEl.src = SIL; var p = voiceEl.play(); if (p && p.catch) p.catch(function(){});
+}
 function setSound(on){
   soundOn = on; sndBtn.classList.toggle('on', on); sndBtn.setAttribute('aria-pressed', on); sndBtn.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on');
-  if (on){ initAudio(); if (!AC) return; AC.resume(); musicGain.gain.setTargetAtTime(.35, AC.currentTime, 2.5); }
+  if (on){ initAudio(); if (!AC) return; AC.resume(); unlockVoice(); musicGain.gain.setTargetAtTime(.35, AC.currentTime, 2.5); }
   else if (AC){ musicGain.gain.setTargetAtTime(0, AC.currentTime, .3); if (curAudio){ curAudio.pause(); } }
   try { sessionStorage.setItem('sbSound', on ? '1':'0'); } catch(e){}
 }
 sndBtn.addEventListener('click', function(){ setSound(!soundOn); });
+document.addEventListener('touchend', function(){ if (soundOn && AC && AC.state !== 'running') AC.resume(); }, {passive:true});
 
 function enter(withSound){
   boot.classList.remove('ask'); boot.classList.add('fixing');
@@ -1005,8 +1014,8 @@ function next(){
   (function type(){ i += 2; sayt.textContent = text.slice(0,i); if (i < text.length) setTimeout(type, 22); })();
   function done(){ hideT = setTimeout(function(){ say.classList.remove('on'); setTimeout(next, 400); }, 1400); }
   if (soundOn && AC && window.PV && PV[id]){
-    curAudio = new Audio(PV[id]); 
-    try { var src = AC.createMediaElementSource(curAudio); src.connect(voiceGain); } catch(e){}
+    if (AC.state !== 'running') AC.resume();
+    curAudio = voiceEl || new Audio(); curAudio.onended = null; curAudio.src = PV[id];
     musicGain.gain.setTargetAtTime(.06, AC.currentTime, .15);
     curAudio.onended = function(){ musicGain.gain.setTargetAtTime(soundOn?.35:0, AC.currentTime, 1.2); done(); };
     curAudio.play().catch(function(){ setTimeout(done, dur); });
