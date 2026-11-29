@@ -392,6 +392,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .msme b{flex:1 1 360px;font-weight:600}.msme .pr{font-weight:800}
 @media(max-width:760px){.prods{grid-template-columns:1fr}.prod.big{grid-row:auto}}
 .navr .btn{background:var(--amber);color:#000}.navr .btn .dot{background:#000;box-shadow:none}
+
+/* phone fixes (30 Nov): Penny never wider than her column; header button on one line */
+.char,.jchar,[data-char]{min-width:0}
+.char .rend,.jchar .rend{max-width:100%;max-height:100%}
+.stage{grid-template-columns:minmax(0,1fr)}
+#dots{max-width:100%}
+@media (max-width:980px){ .hero .stage{width:min(46vw,260px);margin:0 0 -4vw auto} }
+@media (max-width:560px){
+  .navr .btn{white-space:nowrap;font-size:12.5px;padding:0 14px;min-height:40px;gap:6px}
+  .navr .btn .dot{display:none}
+  .navr .snd{width:38px;height:38px}
+  .pct-nav{display:none}
+  .brand img{height:32px!important}
+}
 </style>
 <title>StartBox Ventures | Marketing &amp; Digital Consultancy</title>
 <meta name="description" content="The marketing brain for growing businesses: Digital Presence Setup, Go-to-market Strategy, Personal Branding, Campaign Manager and Marketing Partner. Every engagement starts with a free diagnosis.">
