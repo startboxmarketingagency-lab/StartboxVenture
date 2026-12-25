@@ -380,6 +380,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 .proofband{background:#fff;color:#0B0B0B}
 .proofband h2{color:#0B0B0B}.proofband .it{color:#0B0B0B!important}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,3vw,48px);margin-top:48px}
+.cases .mono{color:#5E5E5E}.cases b{display:block;margin:14px 0 10px;font-family:var(--display);font-weight:800;font-size:clamp(20px,1.7vw,26px);line-height:1.18;letter-spacing:-.01em}.cases p{margin:0;color:#3A3A3A}
+@media(max-width:860px){.cases{grid-template-columns:1fr}}
 .proofband .lg{margin-top:44px}.proofband .lg>span{color:#5E5E5E}
 .proofband .lg ul{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:28px 56px;align-items:center}
 .proofband .lg img{width:auto;display:block}
@@ -502,7 +505,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="lab"><span>01 Unseen</span><span>02 Found</span><span>03 Trusted</span><span>04 Bought</span></div>
     </div>
     <div class="scan" id="scan" aria-hidden="true"></div><div class="jbig" id="jbig" aria-hidden="true"><span class="disp"><span class="jword"><i id="jw">UNSEEN</i></span></span></div>
-    <div class="scribble hand" id="jscrib" style="right:7%;top:20%">yes, real prices.<br>we hate "it depends" too.<svg viewBox="0 0 54 34"><path d="M4,4 C20,8 34,18 48,30 M48,30 L38,28 M48,30 L46,20"/></svg></div><div class="jpanel">
+    <div class="jpanel">
       <div class="jfade" id="jp1"><p class="mono" id="jk">Where most businesses are</p><h3 id="jt">Good business. Nobody can find it.</h3></div>
       <div class="jfade" id="jp2"><p id="jd">Referrals carried you this far. But the people who'd pay you are searching, scrolling and asking AI, and you're not in the answer.</p><div class="price" id="jprice" style="margin-top:14px"></div></div>
       <ul class="jfade" id="jl"><li>Scroll to see how we move you</li><li>Three stages, one goal</li><li>More of the right people buying</li></ul>
@@ -556,10 +559,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <div class="rv pre">
       <p class="eyebrow mono">Proof</p>
-      <h2>Names you know. <span class="it">Work you can check.</span></h2>
+      <h2>Their problem. <span class="it">What we did.</span></h2>
     </div>
-    <div class="lg rv pre"><span class="mono">Brands our team has contributed to, with partner agencies</span><ul role="list"><li><img src="/assets/brand/partners/meesho.svg" alt="Meesho" height="26" loading="lazy"></li><li><img src="/assets/brand/partners/tatacliq.svg" alt="Tata CLiQ" height="34" loading="lazy"></li><li><img src="/assets/brand/partners/siemens.svg" alt="Siemens" height="19" loading="lazy"></li><li><img src="/assets/brand/partners/festo.svg" alt="Festo" height="22" loading="lazy"></li></ul></div>
-    <div class="lg rv pre"><span class="mono">Agencies we have worked with</span><ul role="list"><li><img src="/assets/brand/partners/akqa.svg" alt="AKQA" height="30" loading="lazy"></li><li><img src="/assets/brand/partners/pentagram.svg" alt="Pentagram" height="25" loading="lazy"></li></ul></div>
+    <div class="cases rv pre">
+      <div><span class="mono">Client work · Publishing house · India</span><b>Needed to sell more and stay connected with readers</b><p>Built their software, automated their data onto the website, and created their branding and sales funnel. Sales increased.</p></div>
+      <div><span class="mono">Client work · Industrial automation · USA</span><b>The founders' network was the only pipeline</b><p>Brand audit, sales plan and a 90-day roadmap to reach plant managers beyond the founders' own network.</p></div>
+      <div><span class="mono">Client work · Healthcare AI · UK</span><b>Strong clinical evidence, and buyers wary of overpromising</b><p>Positioning, marketing plan, website and content to market to NHS hospitals without overpromising.</p></div>
+    </div>
     <div class="proof rv pre">
       <div><b>380+</b><span class="mono">projects since July 2024</span></div>
       <div><b>89+</b><span class="mono">brands</span></div>
@@ -573,10 +579,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <div class="rv pre"><p class="eyebrow mono">What you can buy</p><h2>Five ways in. <span class="it">One free diagnosis first.</span></h2></div>
     <div class="prods">
-      <a class="prod big rv pre" href="/services#digital-presence"><span class="mono who">For businesses that look scattered online</span><b>Digital Presence Setup</b><p>We set up your business online so customers find you, trust you, and buy, without you wasting money on random fixes.</p><span class="pr">From ₹45,000</span></a>
-      <a class="prod rv pre" href="/services#go-to-market"><span class="mono who">For founders with an idea, not launched yet</span><b>Go-to-market Strategy</b><p>You have the idea. We give you the step-by-step plan to launch it and start selling.</p><span class="pr">From ₹55,000</span></a>
-      <a class="prod rv pre" href="/services#personal-branding"><span class="mono who">For B2B founders, coaches and speakers</span><b>Personal Branding</b><p>Your name should open doors before your pitch does. We build the personal brand that makes people trust you first.</p><span class="pr">From ₹40,000</span></a>
-      <a class="prod rv pre" href="/services#campaign-manager"><span class="mono who">For one sale, offer or launch</span><b>Campaign Manager</b><p>One campaign, planned and managed end to end.</p><span class="pr">From ₹40,000</span></a>
+      <a class="prod big rv pre" href="/services#digital-presence"><span class="mono who">For businesses that look scattered online</span><b>Digital Presence Setup</b><p>We set up your business online so customers find you, trust you, and buy, without you wasting money on random fixes.</p><span class="pr">Priced after your free diagnosis</span></a>
+      <a class="prod rv pre" href="/services#go-to-market"><span class="mono who">For founders with an idea, not launched yet</span><b>Go-to-market Strategy</b><p>You have the idea. We give you the step-by-step plan to launch it and start selling.</p><span class="pr">Priced after your free diagnosis</span></a>
+      <a class="prod rv pre" href="/services#personal-branding"><span class="mono who">For B2B founders, coaches and speakers</span><b>Personal Branding</b><p>Your name should open doors before your pitch does. We build the personal brand that makes people trust you first.</p><span class="pr">Priced after your free diagnosis</span></a>
+      <a class="prod rv pre" href="/services#campaign-manager"><span class="mono who">For one sale, offer or launch</span><b>Campaign Manager</b><p>One campaign, planned and managed end to end.</p><span class="pr">Priced after your free diagnosis</span></a>
       <a class="prod rv pre" href="/services#marketing-partner"><span class="mono who">For clients who've worked with us</span><b>Marketing Partner</b><p>Every marketing decision runs through us before money is spent.</p><span class="pr">On request</span></a>
     </div>
     <a class="msme rv pre" href="/msme"><span class="mono">StartBox for MSME</span><b>We help businesses grow online by telling them exactly what to fix, and then fixing it.</b><span class="pr">From ₹15,000 →</span></a>
@@ -693,9 +699,9 @@ n10.addEventListener('pointerenter', function(){ n10.classList.remove('marked');
 /* ---------- journey ---------- */
 var J = [
   {w:'UNSEEN', bg:'#000000', light:false, k:'Where most businesses are', t:'Good business. Nobody can find it.', d:"Referrals carried you this far. But the people who'd pay you are searching, scrolling and asking AI, and you're not in the answer.", p:'', l:['Scroll to see how we move you','Three stages, one goal','More of the right people buying']},
-  {w:'FOUND', bg:'#1C1C1C', light:false, k:'Stage 1 · Get found', t:'Show up where buyers decide.', d:'Google, LinkedIn, trade portals and AI answers. We make sure the right people find you first, and find you looking right.', p:'<small>Digital Presence Setup · from</small>₹45,000', l:['Google profile & local SEO','SEO + GEO, so AI tools name you','LinkedIn & trade portal setup']},
-  {w:'TRUSTED', bg:'#5E5E5E', light:false, k:'Stage 2 · Get trusted', t:'Look as good as you are.', d:'One look, one voice, every post. Content and founder branding that makes a stranger believe you before the first call.', p:'<small>Personal Branding · from</small>₹40,000', l:['Content system: posts, reels, stories','Founder & personal brand','Monthly report from Josh']},
-  {w:'BOUGHT', bg:'#FFDE00', light:true, k:'Stage 3 · Get bought', t:'Turn attention into orders.', d:'Ads, landing pages and launches built to sell, measured in enquiries and orders, not likes.', p:'<small>Campaign Manager · from</small>₹40,000', l:['Ads strategy, creative & setup','Landing pages that convert','Course Launcher for coaches']}
+  {w:'FOUND', bg:'#1C1C1C', light:false, k:'Stage 1 · Get found', t:'Show up where buyers decide.', d:'Google, LinkedIn, trade portals and AI answers. We make sure the right people find you first, and find you looking right.', p:'', l:['Google profile & local SEO','SEO + GEO, so AI tools name you','LinkedIn & trade portal setup']},
+  {w:'TRUSTED', bg:'#5E5E5E', light:false, k:'Stage 2 · Get trusted', t:'Look as good as you are.', d:'One look, one voice, every post. Content and founder branding that makes a stranger believe you before the first call.', p:'', l:['Content system: posts, reels, stories','Founder & personal brand','Monthly report from Josh']},
+  {w:'BOUGHT', bg:'#FFDE00', light:true, k:'Stage 3 · Get bought', t:'Turn attention into orders.', d:'Ads, landing pages and launches built to sell, measured in enquiries and orders, not likes.', p:'', l:['Ads strategy, creative & setup','Landing pages that convert','Course Launcher for coaches']}
 ];
 var js = document.getElementById('jstick'), jw = document.getElementById('jw'), jour = document.getElementById('journey');
 var bars = js.querySelectorAll('.jsteps .bar i');
@@ -864,11 +870,8 @@ setInterval(function(){
   if (cur !== lastStage){ lastStage = cur;
     jbig.classList.remove('glitch'); scan.classList.remove('go'); void jbig.offsetWidth;
     jbig.classList.add('glitch'); scan.classList.add('go');
-    document.getElementById('jscrib').style.opacity = cur === 0 ? 0 : 1;
   }
 }, 60);
-document.getElementById('jscrib').style.opacity = 0;
-document.getElementById('jscrib').style.transition = 'opacity .5s';
 
 /* bento focus: tiles sharpen as they reach the middle of the screen */
 var focusEls = document.querySelectorAll('.focus');
